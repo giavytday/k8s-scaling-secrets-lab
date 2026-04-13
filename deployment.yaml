@@ -20,9 +20,20 @@ spec:
         app: myapp
     spec:
       containers:
-      - image: us.icr.io/<your SN labs namespace>/myapp:v1
+      - image: us.icr.io/sn-labs-giavytday/myapp:v1
         imagePullPolicy: Always
         name: myapp
+        env:
+        - name: MYAPP_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: myapp-secret
+              key: username
+        - name: MYAPP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: myapp-secret
+              key: password
         ports:
         - containerPort: 3000
           name: http
